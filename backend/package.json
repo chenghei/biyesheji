@@ -15,7 +15,7 @@
     "jwt",
     "template"
   ],
-  "author": "jhzhou002 <318352733@qq.com>",
+  "author": "chenshiwei",
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",

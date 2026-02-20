@@ -100,7 +100,7 @@ const startServer = async () => {
     await testConnection();
     
     // 同步数据库模型
-    await sequelize.sync({ alter: process.env.NODE_ENV === 'development' });
+    await sequelize.sync({ force: false });
     console.log('数据库模型同步成功');
     
     // 启动服务器

@@ -44,10 +44,10 @@
         <el-table
           v-loading="loading"
           :data="users"
-          style="width: 100%; margin-top: 20px;"
+          style="width: 100%; margin-top: 20px"
         >
           <el-table-column prop="id" label="ID" width="80" />
-          
+
           <el-table-column label="头像" width="80">
             <template #default="{ row }">
               <el-avatar :src="row.avatar" :size="40">
@@ -56,29 +56,29 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="username" label="用户名" width="120" />
-          
-          <el-table-column prop="email" label="邮箱" width="200" />
-          
-          <el-table-column prop="nickname" label="昵称" width="120" />
+          <el-table-column prop="username" label="用户名" />
 
-          <el-table-column label="角色" width="100">
+          <el-table-column prop="email" label="邮箱" />
+
+          <el-table-column prop="nickname" label="昵称" />
+
+          <el-table-column label="角色">
             <template #default="{ row }">
               <el-tag :type="row.role === 'admin' ? 'danger' : 'primary'">
-                {{ row.role === 'admin' ? '管理员' : '普通用户' }}
+                {{ row.role === "admin" ? "管理员" : "普通用户" }}
               </el-tag>
             </template>
           </el-table-column>
 
-          <el-table-column label="状态" width="100">
+          <el-table-column label="状态">
             <template #default="{ row }">
               <el-tag :type="row.status === 'active' ? 'success' : 'warning'">
-                {{ row.status === 'active' ? '正常' : '禁用' }}
+                {{ row.status === "active" ? "正常" : "禁用" }}
               </el-tag>
             </template>
           </el-table-column>
 
-          <el-table-column label="注册时间" width="160">
+          <el-table-column label="注册时间">
             <template #default="{ row }">
               {{ formatDate(row.created_at) }}
             </template>
@@ -87,10 +87,7 @@
           <el-table-column label="操作" fixed="right" width="200">
             <template #default="{ row }">
               <el-space>
-                <el-button
-                  size="small"
-                  @click="viewUser(row)"
-                >
+                <el-button size="small" @click="viewUser(row)">
                   查看
                 </el-button>
                 <el-button
@@ -99,7 +96,7 @@
                   :type="row.status === 'active' ? 'warning' : 'success'"
                   @click="toggleStatus(row)"
                 >
-                  {{ row.status === 'active' ? '禁用' : '启用' }}
+                  {{ row.status === "active" ? "禁用" : "启用" }}
                 </el-button>
                 <el-button
                   v-if="row.id !== userStore.userInfo?.id"
@@ -129,11 +126,7 @@
       </el-card>
 
       <!-- 用户详情对话框 -->
-      <el-dialog
-        v-model="dialogVisible"
-        title="用户详情"
-        width="500px"
-      >
+      <el-dialog v-model="dialogVisible" title="用户详情" width="500px">
         <div v-if="selectedUser" class="user-detail">
           <div class="detail-item">
             <span class="label">用户名：</span>
@@ -145,18 +138,22 @@
           </div>
           <div class="detail-item">
             <span class="label">昵称：</span>
-            <span class="value">{{ selectedUser.nickname || '-' }}</span>
+            <span class="value">{{ selectedUser.nickname || "-" }}</span>
           </div>
           <div class="detail-item">
             <span class="label">角色：</span>
-            <el-tag :type="selectedUser.role === 'admin' ? 'danger' : 'primary'">
-              {{ selectedUser.role === 'admin' ? '管理员' : '普通用户' }}
+            <el-tag
+              :type="selectedUser.role === 'admin' ? 'danger' : 'primary'"
+            >
+              {{ selectedUser.role === "admin" ? "管理员" : "普通用户" }}
             </el-tag>
           </div>
           <div class="detail-item">
             <span class="label">状态：</span>
-            <el-tag :type="selectedUser.status === 'active' ? 'success' : 'warning'">
-              {{ selectedUser.status === 'active' ? '正常' : '禁用' }}
+            <el-tag
+              :type="selectedUser.status === 'active' ? 'success' : 'warning'"
+            >
+              {{ selectedUser.status === "active" ? "正常" : "禁用" }}
             </el-tag>
           </div>
           <div class="detail-item">
@@ -174,133 +171,137 @@
 </template>
 
 <script setup>
-import { reactive, ref, onMounted } from 'vue'
-import { ElMessage, ElMessageBox } from 'element-plus'
-import { useUserStore } from '@/store/user'
-import { getUsers, deleteUser as deleteUserApi, toggleUserStatus } from '@/api/user'
-import Layout from '@/components/Layout.vue'
+import { reactive, ref, onMounted } from "vue";
+import { ElMessage, ElMessageBox } from "element-plus";
+import { useUserStore } from "@/store/user";
+import {
+  getUsers,
+  deleteUser as deleteUserApi,
+  toggleUserStatus,
+} from "@/api/user";
+import Layout from "@/components/Layout.vue";
 
-const userStore = useUserStore()
+const userStore = useUserStore();
 
-const loading = ref(false)
-const dialogVisible = ref(false)
-const selectedUser = ref(null)
+const loading = ref(false);
+const dialogVisible = ref(false);
+const selectedUser = ref(null);
 
-const users = ref([])
+const users = ref([]);
 
 const searchForm = reactive({
-  search: '',
-  role: ''
-})
+  search: "",
+  role: "",
+});
 
 const pagination = reactive({
   page: 1,
   limit: 10,
-  total: 0
-})
+  total: 0,
+});
 
 const formatDate = (dateString) => {
-  if (!dateString) return ''
-  return new Date(dateString).toLocaleString()
-}
+  if (!dateString) return "";
+  return new Date(dateString).toLocaleString();
+};
 
 const loadUsers = async () => {
-  loading.value = true
+  loading.value = true;
 
   try {
     const params = {
       page: pagination.page,
       limit: pagination.limit,
       search: searchForm.search,
-      role: searchForm.role
-    }
+      role: searchForm.role,
+    };
 
-    const response = await getUsers(params)
-    const { users: userList, pagination: paginationData } = response.data
+    const response = await getUsers(params);
+    const { users: userList, pagination: paginationData } = response.data;
 
-    users.value = userList
-    pagination.total = paginationData.total
+    users.value = userList;
+    pagination.total = paginationData.total;
   } catch (error) {
-    console.error('加载用户列表失败:', error)
+    console.error("加载用户列表失败:", error);
   } finally {
-    loading.value = false
+    loading.value = false;
   }
-}
+};
 
 const handleSearch = () => {
-  pagination.page = 1
-  loadUsers()
-}
+  pagination.page = 1;
+  loadUsers();
+};
 
 const handlePageChange = (page) => {
-  pagination.page = page
-  loadUsers()
-}
+  pagination.page = page;
+  loadUsers();
+};
 
 const handlePageSizeChange = (size) => {
-  pagination.limit = size
-  pagination.page = 1
-  loadUsers()
-}
+  pagination.limit = size;
+  pagination.page = 1;
+  loadUsers();
+};
 
 const viewUser = (user) => {
-  selectedUser.value = user
-  dialogVisible.value = true
-}
+  selectedUser.value = user;
+  dialogVisible.value = true;
+};
 
 const toggleStatus = async (user) => {
   try {
-    const action = user.status === 'active' ? '禁用' : '启用'
+    const action = user.status === "active" ? "禁用" : "启用";
     await ElMessageBox.confirm(
       `确定要${action}用户 "${user.username}" 吗？`,
-      '提示',
+      "提示",
       {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
       }
-    )
+    );
 
-    await toggleUserStatus(user.id)
-    ElMessage.success(`用户${action}成功`)
-    loadUsers()
+    await toggleUserStatus(user.id);
+    ElMessage.success(`用户${action}成功`);
+    loadUsers();
   } catch (error) {
-    if (error !== 'cancel') {
-      console.error('切换用户状态失败:', error)
+    if (error !== "cancel") {
+      console.error("切换用户状态失败:", error);
     }
   }
-}
+};
 
 const deleteUser = async (user) => {
   try {
     await ElMessageBox.confirm(
       `确定要删除用户 "${user.username}" 吗？此操作不可恢复！`,
-      '警告',
+      "警告",
       {
-        confirmButtonText: '确定删除',
-        cancelButtonText: '取消',
-        type: 'error'
+        confirmButtonText: "确定删除",
+        cancelButtonText: "取消",
+        type: "error",
       }
-    )
+    );
 
-    await deleteUserApi(user.id)
-    ElMessage.success('用户删除成功')
-    loadUsers()
+    await deleteUserApi(user.id);
+    ElMessage.success("用户删除成功");
+    loadUsers();
   } catch (error) {
-    if (error !== 'cancel') {
-      console.error('删除用户失败:', error)
+    if (error !== "cancel") {
+      console.error("删除用户失败:", error);
     }
   }
-}
+};
 
 onMounted(() => {
-  loadUsers()
-})
+  loadUsers();
+});
 </script>
 
 <style scoped>
 .users {
-  max-width: 1200px;
+  /* max-width: 1200px; */
   margin: 0 auto;
 }
 

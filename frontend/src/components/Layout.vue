@@ -52,6 +52,10 @@
             <el-icon><Avatar /></el-icon>
             <span>用户管理</span>
           </el-menu-item>
+          <el-menu-item v-if="userStore.isAdmin" index="/categories">
+            <el-icon><Menu /></el-icon>
+            <span>分类管理</span>
+          </el-menu-item>
         </el-menu>
       </el-aside>
 

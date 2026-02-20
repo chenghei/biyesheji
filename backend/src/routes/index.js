@@ -4,10 +4,12 @@ const router = express.Router();
 // 导入子路由
 const authRoutes = require('./auth');
 const userRoutes = require('./users');
+const categoryRoutes = require('./categories');
 
 // 注册路由
 router.use('/auth', authRoutes);
 router.use('/users', userRoutes);
+router.use('/categories', categoryRoutes);
 
 // 健康检查接口
 router.get('/health', (req, res) => {
